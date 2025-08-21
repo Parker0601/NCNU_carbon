@@ -1,14 +1,12 @@
 {
-  "name": "carbon-management-frontend",
-  "version": "1.0.0",
+  "name": "smartadmin",
+  "version": "4.5.2",
   "private": true,
-  "description": "Frontend UI for Carbon Management System",
-  "scripts": {
-    "gulp": "gulp",
-    "start": "npm run gulp",
-    "build": "gulp build",
-    "serve": "gulp serve",
-    "watch": "gulp watch"
+  "description": "user interface toolkit",
+  "author": "@myplaneticket (gotbootstrap.com)",
+  "license": "Check website (http://support.wrapbootstrap.com/knowledge_base/topics/usage-licenses)",
+  "bugs": {
+    "url": "https://wrapbootstrap.com/user/myorange"
   },
   "dependencies": {
     "@fullcalendar/bootstrap": "^4.4.2",
@@ -101,6 +99,7 @@
     "gulp-util": "^3.0.8",
     "handlebars": "^4.7.3",
     "handlebars-extend-block": "^1.0.0",
+    "husky": "^9.1.7",
     "lazypipe": "^1.0.1",
     "map-stream": "0.0.7",
     "pump": "^3.0.0",
@@ -110,9 +109,18 @@
     "stream-series": "^0.1.1",
     "through2": "^4.0.2"
   },
+  "scripts": {
+    "gulp": "gulp",
+    "start": "npm run gulp"
+  },
   "browserslist": [
     "last 2 versions",
     "> 2%"
   ],
-  "main": "gulpfile.js"
+  "main": "gulpfile.js",
+  "directories": {
+    "test": "tests"
+  },
+  "repository": "git+https://myorange@bitbucket.org/myorange/smartadmin-html-full.git",
+  "homepage": "https://www.gotbootstrap.com"
 }

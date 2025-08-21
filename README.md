@@ -1,344 +1,315 @@
-# Carbon Management System
+# 🌱 Carbon Management System
 
-一個完整的碳管理系統，整合後端 API 和前端管理介面，用於企業碳足跡追蹤和管理。
+> 碳管理與審查系統 - 前後端分離架構
 
-## 🚀 專案特色
+[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3+-blue.svg)](https://www.typescriptlang.org/)
+[![Express](https://img.shields.io/badge/Express-4.18+-black.svg)](https://expressjs.com/)
+[![SmartAdmin](https://img.shields.io/badge/SmartAdmin-4.5.2-orange.svg)](https://www.gotbootstrap.com/)
 
-- **全端整合**：後端 API + 前端管理介面
-- **碳足跡追蹤**：燃料消耗、電力使用、碳排放係數計算
-- **設備管理**：設備狀態監控、維護記錄、排程管理
-- **用戶權限**：多角色權限控制（管理員、審核員、一般用戶）
-- **資料視覺化**：豐富的圖表和統計報表
-- **現代化技術棧**：TypeScript、Express、PostgreSQL、SmartAdmin
+## 📋 目錄
 
-## 📁 專案結構
+- [項目概述](#-項目概述)
+- [技術棧](#-技術棧)
+- [項目結構](#-項目結構)
+- [快速開始](#-快速開始)
+- [開發指南](#-開發指南)
+- [API 文檔](#-api-文檔)
+- [部署指南](#-部署指南)
+- [貢獻指南](#-貢獻指南)
 
-```
-carbon-management-system/
-├── 📁 src/                          # 後端 API 源碼
-│   ├── 📄 app.ts                    # Express 應用程式配置
-│   ├── 📄 server.ts                 # 伺服器入口點
-│   ├── 📁 config/                   # 配置檔案
-│   │   └── 📄 env.ts               # 環境變數配置
-│   ├── 📁 db/                       # 資料庫相關
-│   │   ├── 📄 index.ts             # 資料庫連接
-│   │   ├── 📄 schema.ts            # 資料庫表結構
-│   │   └── 📁 seed/                # 資料庫種子資料
-│   ├── 📁 middleware/               # Express 中間件
-│   │   ├── 📄 auth.ts              # JWT 認證中間件
-│   │   └── 📄 error.ts             # 錯誤處理中間件
-│   ├── 📁 routes/                   # API 路由
-│   │   ├── 📄 auth.routes.ts       # 認證相關 API
-│   │   ├── 📄 carbon.routes.ts     # 碳管理 API
-│   │   ├── 📄 admin.routes.ts      # 管理員 API
-│   │   └── 📄 index.ts             # 路由整合
-│   ├── 📁 types/                    # TypeScript 類型定義
-│   │   └── 📄 express.d.ts         # Express 類型擴展
-│   ├── 📁 utils/                    # 工具函數
-│   │   ├── 📄 passwords.ts         # 密碼處理
-│   │   └── 📄 responses.ts         # 統一回應格式
-│   └── 📁 validators/               # 資料驗證
-│       ├── 📄 auth.validator.ts    # 認證資料驗證
-│       └── 📄 carbon.validator.ts  # 碳資料驗證
-├── 📁 frontend/                     # 前端 UI (SmartAdmin)
-│   ├── 📁 src/                      # 前端源碼
-│   │   ├── 📁 content/             # 頁面內容
-│   │   │   ├── 📁 page/            # 各種頁面
-│   │   │   │   ├── 📁 page_login/  # 登入頁面
-│   │   │   │   ├── 📁 manager_dashboard/ # 管理員儀表板
-│   │   │   │   ├── 📁 staff_dashboard/   # 員工儀表板
-│   │   │   │   └── 📁 boss_dashboard/    # 老闆儀表板
-│   │   │   └── 📁 settings/        # 設定頁面
-│   │   ├── 📁 js/                  # JavaScript 檔案
-│   │   ├── 📁 scss/                # SCSS 樣式檔案
-│   │   ├── 📁 img/                 # 圖片資源
-│   │   └── 📁 custom/              # 自定義資源
-│   ├── 📁 dist/                     # 前端建置輸出
-│   ├── 📄 package.json             # 前端依賴配置
-│   ├── 📄 gulpfile.js              # Gulp 建置配置
-│   └── 📄 build.json               # 建置配置
-├── 📁 tests/                        # 測試檔案
-│   └── 📄 auth.test.ts             # 認證功能測試
-├── 📁 docker/                       # Docker 配置
-│   ├── 📄 Dockerfile               # Docker 映像檔配置
-│   └── 📄 docker-compose.yml       # Docker Compose 配置
-├── 📁 dist/                         # 後端編譯輸出
-├── 📄 package.json                  # 主專案配置
-├── 📄 tsconfig.json                 # TypeScript 配置
-├── 📄 drizzle.config.ts            # Drizzle ORM 配置
-├── 📄 .gitignore                    # Git 忽略檔案
-└── 📄 README.md                     # 專案說明文件
-```
+## 🎯 項目概述
+
+Carbon Management System 是一個現代化的碳管理與審查系統，採用前後端分離架構設計。系統提供完整的碳足跡追蹤、數據分析和報告生成功能。
+
+### ✨ 主要功能
+
+- 🔐 **用戶認證與授權** - JWT 基於的身份驗證
+- 📊 **碳足跡管理** - 完整的碳數據錄入和管理
+- 📈 **數據分析** - 圖表化和統計分析
+- 📄 **報告生成** - 自動化報告生成
+- 👥 **用戶管理** - 多角色權限管理
+- 🌐 **響應式界面** - 適配各種設備
 
 ## 🛠 技術棧
 
-### 後端技術
-- **Node.js** + **TypeScript** - 運行環境和語言
-- **Express.js** - Web 框架
-- **PostgreSQL** - 關聯式資料庫
-- **Drizzle ORM** - 資料庫 ORM
-- **JWT** - 身份驗證
-- **Zod** - 資料驗證
-- **bcryptjs** - 密碼加密
-- **Helmet** - 安全性中間件
-- **CORS** - 跨域資源共享
+### 後端 (Backend)
+- **運行時**: Node.js 18+
+- **語言**: TypeScript 5.3+
+- **框架**: Express.js 4.18+
+- **數據庫**: PostgreSQL + Drizzle ORM
+- **認證**: JWT (JSON Web Tokens)
+- **驗證**: Zod Schema Validation
+- **測試**: Jest
 
-### 前端技術
-- **SmartAdmin** - 管理介面框架
-- **Bootstrap 4** - UI 框架
-- **jQuery** - JavaScript 庫
-- **Gulp** - 建置工具
-- **SCSS** - CSS 預處理器
-- **Handlebars** - 模板引擎
-- **Chart.js/ApexCharts** - 圖表庫
-- **DataTables** - 資料表格
-- **FullCalendar** - 日曆組件
+### 前端 (Frontend)
+- **UI 框架**: SmartAdmin 4.5.2
+- **構建工具**: Gulp
+- **樣式**: Bootstrap 4.6 + SCSS
+- **圖表**: Chart.js, ApexCharts, D3.js
+- **表格**: DataTables
+- **編輯器**: Summernote (富文本編輯器)
 
-## 🗄 資料庫結構
+### 開發工具
+- **包管理**: npm Workspaces
+- **並行運行**: Concurrently
+- **代碼檢查**: ESLint
+- **版本控制**: Git
 
-### 核心表格
-- **users** - 用戶資料（管理員、審核員、一般用戶）
-- **devices** - 設備資料（狀態、名稱、開機時間、比率）
-- **carbon** - 碳足跡資料（燃料名稱、消耗量、電力、係數）
-- **scraps** - 廢料管理（類型、狀態、濕度、重量、體積）
-- **issues** - 問題追蹤（描述、發起人、指派者、狀態）
-- **maintenance_records** - 維護記錄（問題ID、用戶ID、描述）
-- **schedule** - 排程管理（用戶ID、設備ID、標題、時間）
-- **energy_record** - 能源記錄（設備ID、類型、日期、消耗量）
+## 📁 項目結構
+
+```
+carbon-management-system/
+├── 📁 backend/                 # 後端 API 服務
+│   ├── 📁 src/                # 源代碼
+│   │   ├── 📁 config/         # 配置文件
+│   │   ├── 📁 db/            # 數據庫相關
+│   │   ├── 📁 middleware/    # 中間件
+│   │   ├── 📁 routes/        # API 路由
+│   │   ├── 📁 types/         # TypeScript 類型定義
+│   │   ├── 📁 utils/         # 工具函數
+│   │   ├── 📁 validators/    # 數據驗證
+│   │   ├── app.ts           # 應用入口
+│   │   └── server.ts        # 服務器啟動
+│   ├── 📁 tests/            # 測試文件
+│   ├── package.json         # 後端依賴配置
+│   ├── tsconfig.json        # TypeScript 配置
+│   └── drizzle.config.ts    # 數據庫配置
+│
+├── 📁 frontend/              # 前端 UI 應用
+│   ├── 📁 src/              # 源代碼
+│   │   ├── 📁 content/      # 頁面內容
+│   │   ├── 📁 custom/       # 自定義組件
+│   │   ├── 📁 js/          # JavaScript 文件
+│   │   ├── 📁 scss/        # 樣式文件
+│   │   └── 📁 template/    # 模板文件
+│   ├── 📁 build/           # 構建配置
+│   ├── 📁 dist/            # 構建輸出
+│   ├── package.json        # 前端依賴配置
+│   ├── gulpfile.js         # Gulp 構建配置
+│   └── build.json          # 構建參數
+│
+├── 📁 shared/               # 共享配置
+│   └── config.js           # 共享配置文件
+│
+├── 📁 docker/               # Docker 配置
+├── 📁 docs/                 # 文檔目錄
+├── package.json            # 根目錄配置 (Workspaces)
+├── .gitignore             # Git 忽略文件
+└── README.md              # 項目說明
+```
 
 ## 🚀 快速開始
 
-### 1. 環境需求
-- Node.js 18+
-- PostgreSQL 12+
-- npm 或 yarn
+### 前置要求
 
-### 2. 安裝依賴
+- **Node.js**: 18.0.0 或更高版本
+- **npm**: 9.0.0 或更高版本
+- **PostgreSQL**: 12.0 或更高版本
+- **Git**: 2.0.0 或更高版本
 
+### 安裝步驟
+
+#### 1. 克隆項目
 ```bash
-# 安裝所有依賴（後端 + 前端）
+git clone <repository-url>
+cd carbon-management-system
+```
+
+#### 2. 安裝依賴
+```bash
+# 安裝所有依賴 (推薦)
 npm run install:all
 
-# 或分別安裝
-npm install                    # 後端依賴
+# 或者分別安裝
+npm install                    # 根目錄依賴
+cd backend && npm install      # 後端依賴
 cd frontend && npm install     # 前端依賴
 ```
 
-### 3. 環境配置
-
-複製 `.env.example` 到 `.env` 並配置：
-
+#### 3. 環境配置
 ```bash
-# 資料庫配置
-DATABASE_URL=postgresql://username:password@localhost:5432/carbon_db
+# 複製環境變量模板
+cp env.example .env
 
-# JWT 配置
-JWT_SECRET=your-super-secret-jwt-key
-JWT_EXPIRES_IN=7d
-
-# 伺服器配置
-PORT=3000
-NODE_ENV=development
-
-# CORS 配置
-CORS_ORIGIN=http://localhost:3000
+# 編輯 .env 文件，設置您的配置
+# 主要配置項：
+# - DATABASE_URL: 數據庫連接字符串
+# - JWT_SECRET: JWT 密鑰
+# - BACKEND_PORT: 後端端口 (默認 3000)
+# - FRONTEND_PORT: 前端端口 (默認 8080)
 ```
 
-### 4. 資料庫設置
-
+#### 4. 數據庫設置
 ```bash
-# 推送資料庫 schema
+# 推送數據庫結構
 npm run db:push
 
-# 啟動 Drizzle Studio（可選）
+# 啟動數據庫管理界面 (可選)
 npm run db:studio
 ```
 
-### 5. 開發模式
-
+#### 5. 啟動開發服務器
 ```bash
-# 同時啟動後端和前端
-npm run dev:full
+# 同時運行前後端
+npm run dev
 
-# 或分別啟動
-npm run dev              # 後端開發伺服器 (http://localhost:3000)
-npm run dev:frontend     # 前端開發伺服器 (http://localhost:3001)
+# 或者分別運行
+npm run dev:backend    # 後端 (http://localhost:3000)
+npm run dev:frontend   # 前端 (http://localhost:8080)
 ```
 
-### 6. 建置部署
+## 💻 開發指南
 
-```bash
-# 建置整個專案
-npm run build
+### 開發命令
 
-# 啟動生產環境
-npm run start            # 後端
-npm run start:frontend   # 前端
-```
-
-## 📋 開發腳本
-
-| 腳本 | 描述 |
+| 命令 | 說明 |
 |------|------|
-| `npm run dev` | 啟動後端開發伺服器 |
-| `npm run dev:frontend` | 啟動前端開發伺服器 |
-| `npm run dev:full` | 同時啟動前後端開發伺服器 |
-| `npm run build` | 建置整個專案 |
-| `npm run build:backend` | 建置後端 |
-| `npm run build:frontend` | 建置前端 |
+| `npm run dev` | 同時運行前後端開發服務器 |
+| `npm run dev:backend` | 只運行後端開發服務器 |
+| `npm run dev:frontend` | 只運行前端開發服務器 |
+| `npm run build` | 構建所有項目 |
+| `npm run build:backend` | 構建後端 |
+| `npm run build:frontend` | 構建前端 |
 | `npm run start` | 啟動生產環境後端 |
-| `npm run start:frontend` | 啟動生產環境前端 |
-| `npm run test` | 執行測試 |
-| `npm run test:watch` | 監視模式測試 |
-| `npm run db:push` | 推送資料庫 schema |
-| `npm run db:studio` | 啟動 Drizzle Studio |
-| `npm run install:all` | 安裝所有依賴 |
-| `npm run clean` | 清理建置檔案 |
-| `npm run lint` | 程式碼檢查 |
-| `npm run lint:fix` | 自動修復程式碼問題 |
+| `npm run test` | 運行測試 |
+| `npm run lint` | 代碼檢查 |
+| `npm run clean` | 清理構建文件 |
 
-## 🔌 API 端點
+### 開發流程
 
-### 認證 API
-- `POST /api/auth/register` - 用戶註冊
-- `POST /api/auth/login` - 用戶登入
-- `GET /api/auth/profile` - 獲取個人資料
-- `POST /api/auth/logout` - 用戶登出
-
-### 碳管理 API
-- `POST /api/carbon` - 創建碳記錄
-- `GET /api/carbon/my-data` - 獲取用戶的碳數據
-- `GET /api/carbon/:id` - 獲取特定碳記錄
-- `PUT /api/carbon/:id` - 更新碳記錄
-- `DELETE /api/carbon/:id` - 刪除碳記錄
-
-### 管理員 API
-- `GET /api/admin/all-carbon-data` - 獲取所有碳數據
-- `GET /api/admin/user-carbon-data/:userId` - 獲取特定用戶的碳數據
-- `GET /api/admin/carbon-stats` - 獲取碳統計資料
-- `GET /api/admin/users` - 獲取用戶列表
-- `PUT /api/admin/users/:id` - 更新用戶權限
-
-## 🎨 前端頁面
-
-### 認證頁面
-- `/page_login` - 登入頁面
-- `/page_register` - 註冊頁面
-- `/page_forget` - 忘記密碼
-
-### 儀表板
-- `/manager_dashboard` - 管理員儀表板
-- `/staff_dashboard` - 員工儀表板
-- `/boss_dashboard` - 老闆儀表板
-
-### 功能頁面
-- `/page_profile` - 用戶資料
-- `/page_projects` - 專案管理
-- `/page_contacts` - 聯絡人管理
-- `/page_inbox` - 訊息收件匣
-- `/page_chat` - 即時聊天
-
-### 設定頁面
-- `/settings_theme_modes` - 主題模式設定
-- `/settings_skin_options` - 外觀設定
-- `/settings_layout_options` - 版面配置
-
-## 🐳 Docker 部署
-
-### 使用 Docker Compose
-
+#### 後端開發
 ```bash
-# 建置並啟動服務
-docker-compose up -d
-
-# 查看日誌
-docker-compose logs -f
-
-# 停止服務
-docker-compose down
+cd backend
+npm run dev
+# 訪問 http://localhost:3000
 ```
 
-### 手動建置
+#### 前端開發
+```bash
+cd frontend
+npm run gulp
+# 訪問 http://localhost:8080
+```
+
+#### 數據庫管理
+```bash
+npm run db:studio
+# 訪問 http://localhost:4983
+```
+
+### 代碼規範
+
+- **TypeScript**: 使用嚴格模式
+- **ESLint**: 代碼風格檢查
+- **Prettier**: 代碼格式化
+- **Git Hooks**: 提交前自動檢查
+
+## 📚 API 文檔
+
+### 認證端點
+
+| 方法 | 端點 | 說明 |
+|------|------|------|
+| POST | `/api/v1/auth/login` | 用戶登錄 |
+| POST | `/api/v1/auth/register` | 用戶註冊 |
+| POST | `/api/v1/auth/logout` | 用戶登出 |
+| GET | `/api/v1/auth/profile` | 獲取用戶資料 |
+
+### 碳管理端點
+
+| 方法 | 端點 | 說明 |
+|------|------|------|
+| GET | `/api/v1/carbon` | 獲取碳數據列表 |
+| POST | `/api/v1/carbon` | 創建碳數據記錄 |
+| PUT | `/api/v1/carbon/:id` | 更新碳數據 |
+| DELETE | `/api/v1/carbon/:id` | 刪除碳數據 |
+
+### 響應格式
+
+```json
+{
+  "success": true,
+  "data": {
+    // 響應數據
+  },
+  "message": "操作成功"
+}
+```
+
+## 🚀 部署指南
+
+### 生產環境部署
+
+#### 1. 構建項目
+```bash
+npm run build
+```
+
+#### 2. 環境變量設置
+```bash
+NODE_ENV=production
+DATABASE_URL=your_production_db_url
+JWT_SECRET=your_production_jwt_secret
+```
+
+#### 3. 啟動服務
+```bash
+# 啟動後端
+npm run start:backend
+
+# 啟動前端 (如果需要)
+npm run start:frontend
+```
+
+### Docker 部署
 
 ```bash
-# 建置 Docker 映像
+# 構建 Docker 鏡像
 docker build -t carbon-management-system .
 
 # 運行容器
 docker run -p 3000:3000 carbon-management-system
 ```
 
-## 🧪 測試
-
-```bash
-# 執行所有測試
-npm test
-
-# 監視模式
-npm run test:watch
-
-# 測試覆蓋率
-npm run test:coverage
-```
-
-## 📊 功能特色
-
-### 碳足跡管理
-- 燃料消耗追蹤
-- 電力使用監控
-- 碳排放係數計算
-- 歷史數據分析
-- 趨勢圖表顯示
-
-### 設備管理
-- 設備狀態監控
-- 維護記錄追蹤
-- 排程管理
-- 問題回報系統
-- 能源消耗記錄
-
-### 用戶管理
-- 多角色權限控制
-- 用戶資料管理
-- 登入登出功能
-- 密碼加密保護
-- JWT 身份驗證
-
-### 資料視覺化
-- 豐富的圖表類型
-- 即時數據更新
-- 互動式儀表板
-- 報表匯出功能
-- 響應式設計
-
-## 🔒 安全性
-
-- **JWT 認證**：安全的身份驗證機制
-- **密碼加密**：使用 bcryptjs 加密密碼
-- **CORS 保護**：跨域資源共享控制
-- **Helmet 安全頭**：防止常見的 Web 攻擊
-- **資料驗證**：使用 Zod 進行輸入驗證
-- **SQL 注入防護**：使用 Drizzle ORM 防止 SQL 注入
-
 ## 🤝 貢獻指南
 
-1. Fork 專案
-2. 創建功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交變更 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 開啟 Pull Request
+### 開發流程
 
-## 📝 授權
+1. **Fork 項目**
+2. **創建功能分支**: `git checkout -b feature/your-feature`
+3. **提交更改**: `git commit -m 'Add some feature'`
+4. **推送分支**: `git push origin feature/your-feature`
+5. **創建 Pull Request**
 
-此專案採用 MIT 授權 - 詳見 [LICENSE](LICENSE) 檔案
+### 代碼提交規範
 
-## 📞 支援
+```
+feat: 新功能
+fix: 修復 bug
+docs: 文檔更新
+style: 代碼格式調整
+refactor: 代碼重構
+test: 測試相關
+chore: 構建過程或輔助工具的變動
+```
 
-如有問題或建議，請：
-1. 查看 [Issues](../../issues) 頁面
-2. 創建新的 Issue
-3. 聯繫開發團隊
+## 📄 許可證
+
+本項目採用 MIT 許可證 - 查看 [LICENSE](LICENSE) 文件了解詳情。
+
+## 📞 支持與聯繫
+
+- **項目維護者**: [您的姓名]
+- **郵箱**: [您的郵箱]
+- **GitHub**: [您的 GitHub]
+
+## 🙏 致謝
+
+- [SmartAdmin](https://www.gotbootstrap.com/) - 優秀的 UI 框架
+- [Express.js](https://expressjs.com/) - 強大的 Node.js 框架
+- [Drizzle ORM](https://orm.drizzle.team/) - 現代化的 ORM 工具
 
 ---
 
-**Carbon Management System** - 讓碳足跡管理變得簡單高效 🍃 
+⭐ 如果這個項目對您有幫助，請給我們一個星標！ 
